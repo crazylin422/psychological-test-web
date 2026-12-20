@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffdd2b">
+<title>壹心理测试+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f6;color:#333;font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",Arial,sans-serif}
+header{padding:22px 14px 12px}
+h1{font-size:23px;margin:0 0 18px;color:#222}
+.search{height:42px;background:#fff;border-radius:30px;display:flex;align-items:center;padding:0 15px;color:#999}
+.search input{border:0;outline:0;background:none;font-size:14px;width:100%;padding:8px}
+main{max-width:650px;margin:auto}
+.panel{background:#fff;margin:12px 13px;padding:15px 13px;border-radius:7px;box-shadow:0 4px 9px #0000000d}
+.heading{font-size:18px;font-weight:bold;color:#222;margin-bottom:12px}
+.yellow{color:#e7bd00}
+.test{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #f2f2f2;min-height:88px}
+.test:last-child{border-bottom:0}
+.cover{width:64px;height:64px;border-radius:5px;background:#f2e9c7;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
+.info{flex:1;min-width:0}
+.name{font-size:15px;line-height:1.5;color:#333;word-break:break-word}
+.category{font-size:12px;color:#999;margin-top:5px}
+.go{width:44px;height:44px;border-radius:50%;background:#ffdd2b;color:#222;font-weight:bold;border:0;flex-shrink:0}
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tag{border:0;border-radius:4px;background:#f6f6f6;padding:10px 2px;color:#666;font-size:13px}
+.tag.active{background:#848299;color:white}
+.count{font-size:12px;color:#999;font-weight:normal;float:right;margin-top:5px}
+.status{text-align:center;color:#999;font-size:13px;padding:18px 8px}
+footer{text-align:center;color:#aaa;font-size:12px;padding:25px}
+button{cursor:pointer}
+@media(min-width:700px){header{padding-top:30px}.panel{margin-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>壹心理测试+</h1>
+<div class="search">⌕ <input id="search" placeholder="搜索你感兴趣的测试"></div>
+</header>
+
+<section class="panel">
+<div class="heading"><span class="yellow">新鲜</span>测试</div>
+<div id="latest"><div class="status">正在尝试加载测试...</div></div>
+</section>
+
+<section class="panel">
+<div class="heading">热门分类</div>
+<div class="tags" id="categories">
+<button class="tag active" data-name="全部">全部</button>
+</div>
+</section>
+
+<section class="panel">
+<div class="heading"><span id="categoryName">全部</span>测试
+<span class="count" id="count"></span></div>
+<div id="tests"><div class="status">正在加载测试列表...</div></div>
+</section>
+
+<footer>心理测试仅供自我探索与娱乐参考，不作为专业诊断依据。</footer>
+</main>
+
+<script>
+const API="https://qu.xinli001.com/lingxi/fun";
+let allTests=[];
+let currentCategory="全部";
+
+function el(id){return document.getElementById(id)}
+function safeText(value){return String(value??"")}
+function makeTest(item){
+ const row=document.createElement("div");
+ row.className="test";
+ const cover=document.createElement("div");
+ cover.className="cover";
+ if(item.introPicture){
+   const img=document.createElement("img");
+   img.src=item.introPicture;
+   img.alt="";
+   img.style="width:64px;height:64px;object-fit:cover;border-radius:5px";
+   img.onerror=()=>{cover.textContent="✦"};
+   cover.appendChild(img);
+ }else{cover.textContent="✦"}
+ const info=document.createElement("div");
+ info.className="info";
+ const name=document.createElement("div");
+ name.className="name";
+ name.textContent=safeText(item.name||"心理测试");
+ const cat=document.createElement("div");
+ cat.className="category";
+ cat.textContent=safeText(item.category||"心理测试");
+ info.append(name,cat);
+ const btn=document.createElement("button");
+ btn.className="go";
+ btn.textContent="GO";
+ btn.onclick=()=>alert("首页已接入测试列表。答题页面正在进行网页兼容改造。");
+ row.append(cover,info,btn);
+ return row;
+}
+function renderTests(list,target){
+ const box=el(target);
+ box.innerHTML="";
+ if(!list||!list.length){
+   box.innerHTML='<div class="status">暂时没有可显示的测试</div>';
+   return;
+ }
+ list.forEach(item=>box.appendChild(makeTest(item)));
+}
+function renderCategories(categories){
+ const box=el("categories");
+ box.innerHTML="";
+ ["全部",...(categories||[])].forEach(name=>{
+   const btn=document.createElement("button");
+   btn.className="tag"+(name===currentCategory?" active":"");
+   btn.textContent=name;
+   btn.onclick=()=>{
+     currentCategory=name;
+     document.querySelectorAll(".tag").forEach(x=>x.classList.toggle("active",x===btn));
+     el("categoryName").textContent=name;
+     loadCategory(name);
+   };
+   box.appendChild(btn);
+ });
+}
+async function loadCategory(name){
+ if(name==="全部"){
+   renderTests(allTests,"tests");
+   el("count").textContent=allTests.length+"个测试";
+   return;
+ }
+ try{
+   const url=API+"/getCategory?page=1&pageSize=20&channelId=0&appCode=2&category="+encodeURIComponent(name);
+   const response=await fetch(url);
+   const result=await response.json();
+   const data=result.data||{};
+   renderTests(data.lists||[],"tests");
+   el("count").textContent=(data.totalNum??"")+"个测试";
+ }catch(e){
+   el("tests").innerHTML='<div class="status">分类数据暂时无法加载，请稍后重试。</div>';
+ }
+}
+async function loadHome(){
+ try{
+   const response=await fetch(API+"/getIndexData?channelId=0");
+   if(!response.ok)throw new Error("接口响应异常");
+   const result=await response.json();
+   const data=result.data||{};
+   allTests=data.lists||[];
+   renderTests((data.latest||[]).slice(0,3),"latest");
+   renderTests(allTests,"tests");
+   renderCategories(data.categories||[]);
+   el("count").textContent=(data.totalNum??allTests.length)+"个测试";
+ }catch(error){
+   const message="原版测试数据接口暂时无法从网页访问。可能需要处理接口跨域或接口权限，当前没有用虚构题目替代原内容。";
+   el("latest").innerHTML='<div class="status">'+message+'</div>';
+   el("tests").innerHTML='<div class="status">'+message+'</div>';
+ }
+}
+el("search").addEventListener("input",function(){
+ const keyword=this.value.trim().toLowerCase();
+ const source=currentCategory==="全部"?allTests:allTests.filter(x=>x.category===currentCategory);
+ renderTests(source.filter(x=>safeText(x.name).toLowerCase().includes(keyword)),"tests");
+});
+loadHome();
+</script>
+</body>
+</html>
