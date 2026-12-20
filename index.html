@@ -1,168 +1,92 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#ffdd2b">
-<title>壹心理测试+</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdc35">
+<title>心晴小测｜轻松认识自己</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f6f6;color:#333;font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",Arial,sans-serif}
-header{padding:22px 14px 12px}
-h1{font-size:23px;margin:0 0 18px;color:#222}
-.search{height:42px;background:#fff;border-radius:30px;display:flex;align-items:center;padding:0 15px;color:#999}
-.search input{border:0;outline:0;background:none;font-size:14px;width:100%;padding:8px}
-main{max-width:650px;margin:auto}
-.panel{background:#fff;margin:12px 13px;padding:15px 13px;border-radius:7px;box-shadow:0 4px 9px #0000000d}
-.heading{font-size:18px;font-weight:bold;color:#222;margin-bottom:12px}
-.yellow{color:#e7bd00}
-.test{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #f2f2f2;min-height:88px}
-.test:last-child{border-bottom:0}
-.cover{width:64px;height:64px;border-radius:5px;background:#f2e9c7;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
-.info{flex:1;min-width:0}
-.name{font-size:15px;line-height:1.5;color:#333;word-break:break-word}
-.category{font-size:12px;color:#999;margin-top:5px}
-.go{width:44px;height:44px;border-radius:50%;background:#ffdd2b;color:#222;font-weight:bold;border:0;flex-shrink:0}
-.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.tag{border:0;border-radius:4px;background:#f6f6f6;padding:10px 2px;color:#666;font-size:13px}
-.tag.active{background:#848299;color:white}
-.count{font-size:12px;color:#999;font-weight:normal;float:right;margin-top:5px}
-.status{text-align:center;color:#999;font-size:13px;padding:18px 8px}
-footer{text-align:center;color:#aaa;font-size:12px;padding:25px}
-button{cursor:pointer}
-@media(min-width:700px){header{padding-top:30px}.panel{margin-top:18px}}
+:root{--yellow:#ffdc35;--ink:#282828;--muted:#888;--paper:#f7f7f5;--line:#eee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #b79a12;outline-offset:2px}
+.wrap{max-width:720px;margin:auto;min-height:100vh;padding-bottom:36px}
+.top{padding:26px 20px 20px;background:var(--yellow);border-radius:0 0 26px 26px}
+.brand{font-size:13px;font-weight:700;letter-spacing:2px}.hero-title{font-size:29px;line-height:1.25;margin:18px 0 8px;font-weight:850}.hero-sub{font-size:14px;color:#554b23;line-height:1.7;margin:0}
+.pill{display:inline-block;margin-top:15px;padding:7px 11px;border-radius:20px;background:#fff8d5;font-size:12px}
+main{padding:0 15px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:24px 3px 12px}.section-head h2{font-size:19px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}.card{background:white;border-radius:18px;padding:17px;box-shadow:0 5px 18px #22220808}
+.card-top{display:flex;gap:13px;align-items:center}.emoji{width:52px;height:52px;border-radius:15px;background:#fff4c2;display:grid;place-items:center;font-size:26px;flex-shrink:0}.card h3{font-size:16px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.meta{display:flex;gap:8px;margin-top:13px;align-items:center}.chip{background:#f4f3ee;color:#666;border-radius:20px;padding:5px 9px;font-size:11px}.start{margin-left:auto;border:0;background:var(--yellow);border-radius:20px;padding:9px 17px;font-size:13px;font-weight:800}
+.note{font-size:12px;color:#999;line-height:1.7;padding:17px 5px 0}
+.hidden{display:none!important}
+.quiz-head{padding:20px 5px 8px}.back{border:0;background:transparent;padding:7px 0;color:#666;font-size:14px}.quiz-title{font-size:22px;margin:13px 0 5px}.quiz-desc{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;color:#777;margin:22px 2px 8px}.track{height:7px;background:#e9e8e2;border-radius:10px;overflow:hidden}.bar{height:100%;width:0;background:var(--yellow);border-radius:10px;transition:width .2s}
+.question-card{background:white;border-radius:20px;padding:22px 17px;margin-top:18px}.q-number{font-size:12px;color:#b08f00;font-weight:700}.question{font-size:19px;line-height:1.55;font-weight:750;margin:12px 0 20px}
+.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1px solid #e9e8e2;background:#fff;border-radius:13px;padding:14px 13px;color:#444;font-size:14px;display:flex;gap:10px;align-items:center}.option .dot{width:20px;height:20px;border:1.5px solid #ccc;border-radius:50%;flex-shrink:0}.option.selected{border-color:#d2ae00;background:#fffbea}.option.selected .dot{border:6px solid #d2ae00}
+.actions{display:flex;gap:10px;margin:17px 0}.actions button{flex:1;border:0;border-radius:13px;padding:14px;font-weight:700}.secondary{background:#ecebe6;color:#555}.primary{background:var(--yellow);color:#282828}.primary:disabled{opacity:.45;cursor:not-allowed}
+.result-hero{background:var(--yellow);border-radius:0 0 26px 26px;padding:25px 20px 28px}.result-hero .eyebrow{font-size:12px;letter-spacing:1px}.result-hero h1{font-size:27px;margin:13px 0 7px}.result-hero p{font-size:14px;line-height:1.7;margin:0;color:#554b23}
+.score-card{background:white;border-radius:18px;padding:20px;margin-top:17px}.score-line{display:flex;align-items:baseline;gap:6px}.score{font-size:42px;font-weight:850}.score-unit{font-size:13px;color:#888}.result-card{background:white;border-radius:18px;padding:19px;margin-top:12px}.result-card h3{margin:0 0 10px;font-size:16px}.result-card p{font-size:14px;color:#666;line-height:1.8;margin:0}.tips{padding-left:19px;color:#666;font-size:14px;line-height:1.9;margin:0}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.result-actions button{border:0;border-radius:13px;padding:14px;font-weight:700}.share-hint{text-align:center;color:#999;font-size:12px;margin-top:13px}
+@media(min-width:600px){.top{padding:34px 32px}.cards{grid-template-columns:1fr 1fr}.card:last-child:nth-child(odd){grid-column:1/-1}.hero-title{font-size:34px}main{padding:0 22px}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>壹心理测试+</h1>
-<div class="search">⌕ <input id="search" placeholder="搜索你感兴趣的测试"></div>
+<div class="wrap">
+<header class="top" id="homeHeader">
+<div class="brand">SUNNY MIND · 心晴小测</div>
+<div class="hero-title">花一点时间，<br>认识此刻的自己。</div>
+<p class="hero-sub">没有标准答案，也不必给自己贴标签。<br>从几个小问题开始，听听内心的声音。</p>
+<span class="pill">原创自我探索 · 即刻开始</span>
 </header>
-
-<section class="panel">
-<div class="heading"><span class="yellow">新鲜</span>测试</div>
-<div id="latest"><div class="status">正在尝试加载测试...</div></div>
+<main>
+<section id="home">
+<div class="section-head"><h2>为你准备的小测</h2><span>轻松 · 自愿 · 无压力</span></div>
+<div class="cards" id="testCards"></div>
+<p class="note">说明：以下为原创自我探索问卷，并非经过临床验证的标准化心理量表。结果仅供个人反思与交流，不用于诊断或替代专业帮助。答题内容只在当前设备本地处理，不会上传。</p>
 </section>
-
-<section class="panel">
-<div class="heading">热门分类</div>
-<div class="tags" id="categories">
-<button class="tag active" data-name="全部">全部</button>
-</div>
+<section id="quiz" class="hidden">
+<div class="quiz-head"><button class="back" id="quit">← 返回测试列表</button><h1 class="quiz-title" id="quizTitle"></h1><p class="quiz-desc" id="quizDesc"></p></div>
+<div class="progress-row"><span id="progressText">第 1 题</span><span id="progressPercent">0%</span></div><div class="track"><div class="bar" id="progressBar"></div></div>
+<div class="question-card"><div class="q-number" id="qNumber"></div><div class="question" id="questionText"></div><div class="options" id="options"></div></div>
+<div class="actions"><button class="secondary" id="prev">上一题</button><button class="primary" id="next" disabled>下一题</button></div>
 </section>
-
-<section class="panel">
-<div class="heading"><span id="categoryName">全部</span>测试
-<span class="count" id="count"></span></div>
-<div id="tests"><div class="status">正在加载测试列表...</div></div>
+<section id="result" class="hidden">
+<div class="result-hero"><div class="eyebrow">YOUR REFLECTION · 测试结果</div><h1 id="resultTitle"></h1><p id="resultLead"></p></div>
+<div class="score-card"><div class="score-line"><span class="score" id="score"></span><span class="score-unit" id="scoreUnit"></span></div><p class="quiz-desc" id="scoreCaption"></p></div>
+<div class="result-card"><h3>你的状态观察</h3><p id="resultBody"></p></div>
+<div class="result-card"><h3>可以试试这样做</h3><ul class="tips" id="resultTips"></ul></div>
+<div class="result-card"><h3>给自己的一个提醒</h3><p id="resultReminder"></p></div>
+<div class="result-actions"><button class="secondary" id="retry">再测一次</button><button class="primary" id="homeBtn">返回首页</button></div>
+<p class="share-hint">结果仅供自我探索参考，不构成心理诊断。</p>
 </section>
-
-<footer>心理测试仅供自我探索与娱乐参考，不作为专业诊断依据。</footer>
 </main>
-
+</div>
 <script>
-const API="https://qu.xinli001.com/lingxi/fun";
-let allTests=[];
-let currentCategory="全部";
-
-function el(id){return document.getElementById(id)}
-function safeText(value){return String(value??"")}
-function makeTest(item){
- const row=document.createElement("div");
- row.className="test";
- const cover=document.createElement("div");
- cover.className="cover";
- if(item.introPicture){
-   const img=document.createElement("img");
-   img.src=item.introPicture;
-   img.alt="";
-   img.style="width:64px;height:64px;object-fit:cover;border-radius:5px";
-   img.onerror=()=>{cover.textContent="✦"};
-   cover.appendChild(img);
- }else{cover.textContent="✦"}
- const info=document.createElement("div");
- info.className="info";
- const name=document.createElement("div");
- name.className="name";
- name.textContent=safeText(item.name||"心理测试");
- const cat=document.createElement("div");
- cat.className="category";
- cat.textContent=safeText(item.category||"心理测试");
- info.append(name,cat);
- const btn=document.createElement("button");
- btn.className="go";
- btn.textContent="GO";
- btn.onclick=()=>alert("首页已接入测试列表。答题页面正在进行网页兼容改造。");
- row.append(cover,info,btn);
- return row;
-}
-function renderTests(list,target){
- const box=el(target);
- box.innerHTML="";
- if(!list||!list.length){
-   box.innerHTML='<div class="status">暂时没有可显示的测试</div>';
-   return;
- }
- list.forEach(item=>box.appendChild(makeTest(item)));
-}
-function renderCategories(categories){
- const box=el("categories");
- box.innerHTML="";
- ["全部",...(categories||[])].forEach(name=>{
-   const btn=document.createElement("button");
-   btn.className="tag"+(name===currentCategory?" active":"");
-   btn.textContent=name;
-   btn.onclick=()=>{
-     currentCategory=name;
-     document.querySelectorAll(".tag").forEach(x=>x.classList.toggle("active",x===btn));
-     el("categoryName").textContent=name;
-     loadCategory(name);
-   };
-   box.appendChild(btn);
- });
-}
-async function loadCategory(name){
- if(name==="全部"){
-   renderTests(allTests,"tests");
-   el("count").textContent=allTests.length+"个测试";
-   return;
- }
- try{
-   const url=API+"/getCategory?page=1&pageSize=20&channelId=0&appCode=2&category="+encodeURIComponent(name);
-   const response=await fetch(url);
-   const result=await response.json();
-   const data=result.data||{};
-   renderTests(data.lists||[],"tests");
-   el("count").textContent=(data.totalNum??"")+"个测试";
- }catch(e){
-   el("tests").innerHTML='<div class="status">分类数据暂时无法加载，请稍后重试。</div>';
- }
-}
-async function loadHome(){
- try{
-   const response=await fetch(API+"/getIndexData?channelId=0");
-   if(!response.ok)throw new Error("接口响应异常");
-   const result=await response.json();
-   const data=result.data||{};
-   allTests=data.lists||[];
-   renderTests((data.latest||[]).slice(0,3),"latest");
-   renderTests(allTests,"tests");
-   renderCategories(data.categories||[]);
-   el("count").textContent=(data.totalNum??allTests.length)+"个测试";
- }catch(error){
-   const message="原版测试数据接口暂时无法从网页访问。可能需要处理接口跨域或接口权限，当前没有用虚构题目替代原内容。";
-   el("latest").innerHTML='<div class="status">'+message+'</div>';
-   el("tests").innerHTML='<div class="status">'+message+'</div>';
- }
-}
-el("search").addEventListener("input",function(){
- const keyword=this.value.trim().toLowerCase();
- const source=currentCategory==="全部"?allTests:allTests.filter(x=>x.category===currentCategory);
- renderTests(source.filter(x=>safeText(x.name).toLowerCase().includes(keyword)),"tests");
-});
-loadHome();
+const scale=["几乎没有","偶尔如此","有时如此","经常如此","几乎总是"];
+const tests=[
+{id:"energy",title:"最近的压力与能量状态",emoji:"🌤️",tag:"情绪与压力",time:"约 3 分钟",desc:"回顾近期的感受，看看哪些事情正在消耗你。",questions:[
+"最近我常觉得事情很多，难以真正放松。","即使休息了，我仍然感觉精力没有恢复。","我会因为小事变得烦躁或不耐烦。","睡前我的脑海里仍反复想着未完成的事。","我能为自己留出一点不被打扰的时间。","遇到压力时，我知道可以向谁寻求支持。","我仍能从日常的小事中感受到愉快。","我大致能分辨自己什么时候需要休息。"
+],reverse:[4,5,6,7],kind:"stress"},
+{id:"connection",title:"你习惯怎样与人相处？",emoji:"🫶",tag:"人际与沟通",time:"约 3 分钟",desc:"观察你在人际互动中的表达、倾听与边界感。",questions:[
+"表达不同意见时，我通常能平静说出自己的想法。","为了避免冲突，我常把真实感受藏起来。","别人提出请求时，即使为难我也很难拒绝。","我愿意认真听完别人的观点再回应。","当我感到不舒服时，我能适当地表达出来。","我会过度揣测别人一句话背后的意思。","我能接受亲近的人和我有不同看法。","关系出现误会时，我愿意找机会沟通。"
+],reverse:[1,2,5],kind:"people"},
+{id:"confidence",title:"发现你的自我肯定力",emoji:"🌱",tag:"自我认识",time:"约 3 分钟",desc:"从日常选择与自我评价中，看看你如何看待自己。",questions:[
+"我能说出自己至少三个值得肯定的地方。","犯错时，我容易因此否定自己的整体价值。","面对新任务，我愿意先尝试再调整。","我经常拿自己的进度和别人比较。","即使没有得到他人认可，我也能肯定努力。","遇到挫折时，我相信自己可以慢慢找到办法。","我能坦然接受别人的善意赞美。","我允许自己有不足，不要求事事完美。"
+],reverse:[1,3],kind:"confidence"}
+];
+let current=null,index=0,answers=[];
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("homeHeader").classList.toggle("hidden",id!=="home");window.scrollTo({top:0,behavior:"smooth"});}
+function drawCards(){$("testCards").innerHTML=tests.map(t=>'<article class="card"><div class="card-top"><div class="emoji">'+t.emoji+'</div><div><h3>'+t.title+'</h3><p>'+t.desc+'</p></div></div><div class="meta"><span class="chip">'+t.tag+'</span><span class="chip">'+t.time+'</span><button class="start" data-id="'+t.id+'">开始测试 →</button></div></article>').join("");document.querySelectorAll(".start").forEach(b=>b.addEventListener("click",()=>startTest(b.dataset.id)));}
+function startTest(id){current=tests.find(t=>t.id===id);index=0;answers=Array(current.questions.length).fill(null);$("quizTitle").textContent=current.title;$("quizDesc").textContent=current.desc;show("quiz");drawQuestion();}
+function drawQuestion(){const total=current.questions.length; $("qNumber").textContent="QUESTION "+String(index+1).padStart(2,"0");$("questionText").textContent=current.questions[index];$("progressText").textContent="第 "+(index+1)+" 题 / 共 "+total+" 题";const pct=Math.round(index/total*100);$("progressPercent").textContent=pct+"%";$("progressBar").style.width=pct+"%";$("options").innerHTML=scale.map((s,i)=>'<button class="option '+(answers[index]===i+1?"selected":"")+'" data-value="'+(i+1)+'"><span class="dot"></span>'+s+'</button>').join("");document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{answers[index]=Number(b.dataset.value);drawQuestion();}));$("prev").disabled=index===0;$("prev").style.opacity=index===0?".45":"1";$("next").disabled=answers[index]===null;$("next").textContent=index===total-1?"查看结果":"下一题";}
+function next(){if(answers[index]===null)return;if(index<current.questions.length-1){index++;drawQuestion();}else showResult();}
+function getScore(){return answers.reduce((sum,v,i)=>sum+(current.reverse.includes(i)?6-v:v),0);}
+function interpretation(score,max,kind){const ratio=score/max;if(kind==="stress"){if(ratio<.4)return["目前的压力感相对较低","你的回答显示，近期你可能保有一定的恢复空间。继续留意自己的节奏，也别忽略小小的疲惫。","保持规律休息，安排让自己愉快的小事；在忙碌之前先留出缓冲时间。"];if(ratio<.68)return["最近可能有一些压力累积","你似乎正在应对不少事情，部分压力信号值得被认真对待。这不代表你做得不够好，而是提醒你需要更多照顾。","把待办事项分成“现在必须做”和“可以稍后”；每天安排短暂休息，并尝试向信任的人说说近况。"];return["值得给自己更多休息与支持","你的回答提示，近期压力或疲惫感可能比较明显。先不要责怪自己，持续紧绷时，寻求支持是照顾自己的方式。","暂时减少非必要负担，优先照顾睡眠与基本生活；找可信任的人聊聊。如持续影响生活，可考虑咨询心理专业人员。"];}
+if(kind==="people"){if(ratio<.4)return["你可能较能兼顾表达与倾听","你的回答显示，你在人际互动中可能拥有一定的弹性，也能照顾自己的感受。不同关系里仍可以继续练习清晰表达。","继续保持开放沟通；遇到重要关系议题时，具体说出事实、感受和期待。"];if(ratio<.68)return["你正在寻找关系中的舒适位置","有些时候你可能会顾虑他人感受，也可能不容易表达自己的需要。关系中的平衡可以一点点练习。","试着从小事开始表达偏好；拒绝时可以简短、温和而明确，不必为每个选择过度解释。"];return["可以多留意自己的边界与感受","你的回答提示，人际互动可能带来一些消耗或顾虑。你的感受同样重要，不需要总是把所有人的期待放在自己前面。","给回应留一点时间；用“我感到……我希望……”表达需要，并观察哪些关系让你感到安全、自在。"];}
+if(ratio<.4)return["你正在建立自我肯定的基础","你可能仍会受到外界评价影响，但也有机会逐渐看见自己的努力与优点。自信不是从不怀疑，而是愿意继续尝试。"];if(ratio<.68)return["你的自我肯定力有成长空间","你可能有时能认可自己，有时又容易被比较或失误影响。练习用更公平的方式看待自己，会是不错的开始。"];return["你展现出较多自我接纳的倾向","你的回答显示，你可能较能认可自己的努力，也愿意带着不完美继续前进。记得，自我肯定不意味着必须一直坚强。"];}
+function showResult(){const score=getScore(),max=current.questions.length*5;let result=interpretation(score,max,current.kind);if(current.kind==="confidence"&&result.length===1){result.push("你的回答呈现出一定的自我认可与接纳倾向。继续保持对自己的耐心，也允许自己在需要时寻求帮助。","记录近期完成的一件小事；遇到自我怀疑时，试着像鼓励朋友一样对自己说话。");}
+$("resultTitle").textContent=result[0];$("resultLead").textContent="这份结果是根据你本次的选择整理出的自我观察线索，不是对你的定义。";$("score").textContent=score;$("scoreUnit").textContent="/ "+max+" 分";$("scoreCaption").textContent="探索参考分数 · 分数越高代表本问卷所观察的特征越明显";$("resultBody").textContent=result[1];$("resultTips").innerHTML=result[2].split("；").map(x=>"<li>"+x+"</li>").join("");$("resultReminder").textContent="一次问卷无法概括完整的你。请把结果当作一个温和的提示，真正重要的是你自己的感受与现实处境。";$("progressBar").style.width="100%";show("result");}
+$("next").addEventListener("click",next);$("prev").addEventListener("click",()=>{if(index>0){index--;drawQuestion();}});$("quit").addEventListener("click",()=>{if(confirm("确定退出本次测试吗？当前答案将不会保存。"))show("home");});$("retry").addEventListener("click",()=>startTest(current.id));$("homeBtn").addEventListener("click",()=>show("home"));drawCards();
 </script>
 </body>
 </html>
